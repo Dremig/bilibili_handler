@@ -1,0 +1,117 @@
+:root {
+  --bg-1: #f6f1e8;
+  --bg-2: #eef4f7;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #5b6470;
+  --accent: #1e6f9f;
+  --accent-hover: #15577d;
+  --danger-bg: #fff1f1;
+  --danger-border: #f2b4b4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 15% 20%, var(--bg-1), transparent 45%),
+              radial-gradient(circle at 85% 10%, var(--bg-2), transparent 35%),
+              #f7f7f9;
+  min-height: 100vh;
+}
+
+.container {
+  width: min(900px, 92vw);
+  margin: 36px auto;
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 30px rgba(31, 41, 55, 0.08);
+}
+
+.card-error {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+h1, h2, h3 {
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #d3d6dc;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+a {
+  color: var(--accent);
+  word-break: break-all;
+}
+
+ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 94vw;
+    margin: 22px auto;
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilibili 下载器</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Bilibili 下载器</h1>
+      <p class="subtitle">输入 BV号、av号 或完整视频链接，下载封面和视频。</p>
+
+      <form method="post" action="/">
+        <label for="target">视频标识 / 链接</label>
+        <input
+          id="target"
+          name="target"
+          type="text"
+          placeholder="例如: BV1xx411c7mD / av170001 / https://www.bilibili.com/video/..."
+          value="{{ form.target }}"
+          required
+        >
+
+        <label for="download_mode">下载模式</label>
+        <select id="download_mode" name="download_mode">
+          <option value="all" {% if form.download_mode == "all" %}selected{% endif %}>封面 + 视频</option>
+          <option value="cover" {% if form.download_mode == "cover" %}selected{% endif %}>仅封面</option>
+          <option value="video" {% if form.download_mode == "video" %}selected{% endif %}>仅视频</option>
+          <option value="info" {% if form.download_mode == "info" %}selected{% endif %}>仅信息</option>
+        </select>
+
+        <label for="cookie_text">Cookies（可选，Netscape cookies.txt 内容）</label>
+        <textarea
+          id="cookie_text"
+          name="cookie_text"
+          rows="6"
+          placeholder="# Netscape HTTP Cookie File ..."
+        >{{ form.cookie_text }}</textarea>
+
+        <button type="submit">开始处理</button>
+      </form>
+    </section>
+
+    {% if error %}
+    <section class="card card-error">
+      <h2>错误</h2>
+      <p>{{ error }}</p>
+    </section>
+    {% endif %}
+
+    {% if result %}
+    <section class="card">
+      <h2>结果</h2>
+      <p><strong>标题:</strong> {{ result.title }}</p>
+      <p><strong>ID:</strong> {{ result.video_id }}</p>
+      <p><strong>模式:</strong> {{ result.mode }}</p>
+      <p><strong>链接:</strong> <a href="{{ result.url }}" target="_blank" rel="noopener">{{ result.url }}</a></p>
+      {% if result.cover_url %}
+      <p><strong>封面地址:</strong> <a href="{{ result.cover_url }}" target="_blank" rel="noopener">{{ result.cover_url }}</a></p>
+      {% endif %}
+      <p><strong>任务ID:</strong> {{ result.job_id }}</p>
+
+      {% if result.files %}
+      <h3>下载文件</h3>
+      <ul>
+        {% for file in result.files %}
+        <li><a href="{{ file.url }}">{{ file.name }}</a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>当前模式没有产生可下载文件（仅信息模式只展示元信息）。</p>
+      {% endif %}
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

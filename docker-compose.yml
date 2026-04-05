@@ -1,0 +1,9 @@
+services:
+  bilibili-web:
+    build: .
+    container_name: bilibili_handler_web
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./downloads_web:/app/downloads_web
+    restart: unless-stopped
